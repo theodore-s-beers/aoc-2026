@@ -33,10 +33,8 @@ func TestPart1(t *testing.T) {
 }
 
 func TestPart2(t *testing.T) {
-	t.Skip("add example input and expected answer")
-
 	got := part2(exampleInput)
-	want := 0
+	want := 193050
 	if got != want {
 		t.Fatalf("part2() = %d, want %d", got, want)
 	}

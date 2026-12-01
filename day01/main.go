@@ -3,7 +3,11 @@ package main
 import (
 	"fmt"
 	"log"
+	"maps"
 	"os"
+	"slices"
+	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -19,9 +23,42 @@ func main() {
 }
 
 func part1(input string) int {
-	return 0
+	counts := make(map[int]int)
+
+	for line := range strings.SplitSeq(input, "\n") {
+		value, err := strconv.Atoi(strings.TrimSpace(line))
+		if err != nil {
+			log.Fatal("bad")
+		}
+
+		counts[value]++
+	}
+
+	crateLabels := slices.Collect(maps.Keys(counts))
+	sort.Slice(crateLabels, func(a, b int) bool {
+		return counts[crateLabels[a]] > counts[crateLabels[b]]
+	})
+
+	return crateLabels[0] * crateLabels[1] * crateLabels[2]
 }
 
 func part2(input string) int {
-	return 0
+	counts := make(map[int]int)
+
+	for line := range strings.SplitSeq(input, "\n") {
+		value, err := strconv.Atoi(strings.TrimSpace(line))
+		if err != nil {
+			log.Fatal("bad")
+		}
+
+		counts[value]++
+	}
+
+	crateLabels := slices.Collect(maps.Keys(counts))
+	sort.Slice(crateLabels, func(a, b int) bool {
+		// all I changed was the direction of comparison!
+		return counts[crateLabels[a]] < counts[crateLabels[b]]
+	})
+
+	return crateLabels[0] * crateLabels[1] * crateLabels[2]
 }
