@@ -28,7 +28,7 @@ func part1(input string) int {
 	for line := range strings.SplitSeq(input, "\n") {
 		value, err := strconv.Atoi(strings.TrimSpace(line))
 		if err != nil {
-			log.Fatal("bad")
+			log.Fatal(err)
 		}
 
 		counts[value]++
@@ -48,7 +48,7 @@ func part2(input string) int {
 	for line := range strings.SplitSeq(input, "\n") {
 		value, err := strconv.Atoi(strings.TrimSpace(line))
 		if err != nil {
-			log.Fatal("bad")
+			log.Fatal(err)
 		}
 
 		counts[value]++
